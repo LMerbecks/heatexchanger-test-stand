@@ -86,7 +86,6 @@ void sensorTaskSetup(void * parameter){
     downstream_temperature = temperature_sensors.getTempC(downstreamTemperatureSensor);
     pressure_signal = analogRead(PRESSURE_SENSOR_PIN);
     printSensorData(upstream_temperature, downstream_temperature, pressure_signal);
-    vTaskDelay(1);
   }
 }
 
@@ -97,12 +96,7 @@ void setup() {
   searchTempSensors();
   delay(1000);
   pinMode(PRESSURE_SENSOR_PIN, INPUT);
-  xTaskCreate(sensorTaskSetup,
-              "Pressure Reader",
-              1024,
-              NULL, 
-              1,
-              NULL);
+  sensorTaskSetup(NULL);
 }
 
 void loop() {
